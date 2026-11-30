@@ -1528,7 +1528,6 @@ input, textarea { font-family: inherit; }
   .about-stats   { grid-template-columns: 1fr; }
   .footer-content { flex-direction: column; align-items: flex-start; }
   .footer-bottom  { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .hero-br { display: block; }
   .hero-terminal { min-width: unset; }
 }
 

@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hugo Cavalcante — Desenvolvedor Full Stack e IA</title>
+  <meta name="description" content="Portfólio de Hugo Cavalcante, estudante de Engenharia da Computação (CEUMA) em São Luís - MA, com foco em desenvolvimento full stack e inteligência artificial." />
+  <meta name="author" content="Hugo Cavalcante" />
+  <meta name="keywords" content="Hugo Cavalcante, engenharia da computação, CEUMA, São Luís, desenvolvedor full stack, suporte técnico, Python, Flask, FastAPI, PHP, MySQL, PostgreSQL, Docker, React, inteligência artificial, portfólio" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hugo Cavalcante — Desenvolvedor Full Stack e IA" />
+  <meta property="og:description" content="Desenvolvimento full stack e inteligência artificial. Projetos: Fiscal AI, Radar dos Deputados, CiberSec e mais." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Hugo Cavalcante — Desenvolvedor Full Stack e IA" />
+  <meta name="twitter:description" content="Desenvolvimento full stack e inteligência artificial." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@1.73.0/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════ NAVIGATION ═══ -->
+  <header class="nav-header" id="nav-header">
+    <nav class="nav-container" aria-label="Navegação principal">
+      <a href="#hero" class="nav-logo" aria-label="Hugo Cavalcante - Início">
+        <span class="logo-bracket">&lt;</span>HC<span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#about" class="nav-link" data-section="about">Sobre</a></li>
+        <li><a href="#trajectory" class="nav-link" data-section="trajectory">Experiência</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projetos</a></li>
+        <li><a href="#stack" class="nav-link" data-section="stack">Competências</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contato</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-cta" aria-label="Entrar em contato">
+        <i data-lucide="mail" aria-hidden="true"></i>
+        <span>Contato</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menu de navegação" aria-hidden="true">
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="#about" class="mobile-nav-link">Sobre</a></li>
+        <li><a href="#trajectory" class="mobile-nav-link">Experiência</a></li>
+        <li><a href="#projects" class="mobile-nav-link">Projetos</a></li>
+        <li><a href="#stack" class="mobile-nav-link">Competências</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contato</a></li>
+      </ul>
+      <a href="#contact" class="mobile-cta">Entrar em contato</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════ HERO ═══ -->
+    <section class="hero" id="hero" aria-label="Introdução">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-bg" id="hero-bg" aria-hidden="true">
+        <canvas class="hero-bg__canvas" id="hero-bg-canvas" data-src="./assets/hero-bg.jpg"></canvas>
+      </div>
+
+      <div class="hero-glow hero-glow--violet" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--cyan" aria-hidden="true"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge animate-fade-down">
+          <span class="hero-badge__dot" aria-hidden="true"></span>
+          <span>Disponível para estágio · São Luís - MA</span>
+        </div>
+
+        <h1 class="hero-title animate-fade-up">
+          Do suporte ao código,<br />
+          <span class="hero-title__accent">tecnologia que resolve problemas.</span>
+        </h1>
+
+        <p class="hero-name animate-fade-up animate-delay-1">
+          <span class="hero-name__label">—</span> Hugo Cavalcante
+        </p>
+
+        <p class="hero-description animate-fade-up animate-delay-2">
+          Estudante de Engenharia da Computação (CEUMA), focado em desenvolvimento<br class="hero-br" />
+          full stack e inteligência artificial com Python, React e bancos de dados.
+        </p>
+
+        <div class="hero-actions animate-fade-up animate-delay-3">
+          <a href="#projects" class="btn btn--primary" aria-label="Explorar projetos">
+            <i data-lucide="layout-grid" aria-hidden="true"></i>
+            Explorar projetos
+          </a>
+        </div>
+
+        <div class="hero-socials animate-fade-up animate-delay-4">
+          <a href="https://github.com/hugoxz-dev" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub de Hugo Cavalcante">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/hugocavalcante-dev" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn de Hugo Cavalcante">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a href="mailto:cavalcantehugo627@gmail.com" class="social-link" aria-label="Enviar e-mail para Hugo Cavalcante">
+            <i data-lucide="mail" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/5598985082530" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp de Hugo Cavalcante">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35ZM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88Zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Terminal decorativo -->
+      <div class="hero-terminal animate-fade-left animate-delay-2" aria-hidden="true">
+        <div class="terminal-header">
+          <span class="terminal-dot terminal-dot--red"></span>
+          <span class="terminal-dot terminal-dot--yellow"></span>
+          <span class="terminal-dot terminal-dot--green"></span>
+          <span class="terminal-title">hugo@portfolio ~ </span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line">
+            <span class="terminal-prompt">$</span>
+            <span class="terminal-cmd"> whoami</span>
+          </div>
+          <div class="terminal-output">Hugo Cavalcante · São Luís - MA</div>
+          <div class="terminal-line">
+            <span class="terminal-prompt">$</span>
+            <span class="terminal-cmd"> cat profile.json</span>
+          </div>
+          <div class="terminal-output terminal-json">
+<span class="json-brace">{</span>
+  <span class="json-key">"role"</span>: <span class="json-str">"Full Stack Developer"</span>,
+  <span class="json-key">"curso"</span>: <span class="json-str">"Eng. Computação · CEUMA"</span>,
+  <span class="json-key">"periodo"</span>: <span class="json-str">"4º de 8"</span>,
+  <span class="json-key">"foco"</span>: <span class="json-arr">["Front-end", "Back-end", "IA"]</span>,
+  <span class="json-key">"liga"</span>: <span class="json-str">"LIA · IA"</span>
+<span class="json-brace">}</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-prompt">$</span>
+            <span class="terminal-cmd"> git status</span>
+          </div>
+          <div class="terminal-output terminal-git">
+            <span class="git-green">✓</span> Open to internships
+          </div>
+          <div class="terminal-line terminal-cursor-line">
+            <span class="terminal-prompt">$</span>
+            <span class="terminal-cursor"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-indicator animate-fade-up animate-delay-5" aria-label="Role para baixo">
+        <span class="scroll-text">Role para descobrir</span>
+        <div class="scroll-arrow" aria-hidden="true">
+          <i data-lucide="chevron-down"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ ABOUT ═══ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <span class="section-label">01. Sobre mim</span>
+          <h2 class="section-title" id="about-title">Perfil profissional</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal reveal--left">
+            <p class="about-lead">
+              Estudante de Engenharia da Computação na CEUMA, em São Luís - MA, focado em desenvolvimento full stack e inteligência artificial.
+            </p>
+            <p class="about-body">
+              Desenvolvo projetos com Python, React, PHP e bancos de dados, de plataformas web a painéis de dados públicos com IA rodando localmente. Tenho experiência como estagiário de TI e sou membro da Liga Acadêmica de Inteligência Artificial (LIA).
+            </p>
+
+            <ul class="about-highlights" role="list">
+              <li>
+                <i data-lucide="code-2" aria-hidden="true"></i>
+                <div><strong>Stack principal</strong><span>Python · React · PHP · SQL · Docker</span></div>
+              </li>
+              <li>
+                <i data-lucide="folder-git-2" aria-hidden="true"></i>
+                <div><strong>Projetos em destaque</strong><span>Fiscal AI · Radar dos Deputados · CiberSec</span></div>
+              </li>
+              <li>
+                <i data-lucide="graduation-cap" aria-hidden="true"></i>
+                <div><strong>Formação</strong><span>Engenharia da Computação · CEUMA · 2025 — 2029</span></div>
+              </li>
+              <li>
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <div><strong>Objetivo</strong><span>Estágio em desenvolvimento full stack e IA</span></div>
+              </li>
+            </ul>
+
+            <div class="about-actions">
+              <a href="https://github.com/hugoxz-dev" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                GitHub
+              </a>
+              <a href="https://linkedin.com/in/hugocavalcante-dev" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div class="about-interests reveal reveal--right">
+            <h3 class="interests-title">Áreas de atuação</h3>
+            <ul class="interests-list" role="list">
+              <li class="interest-item">
+                <div class="interest-icon interest-icon--violet">
+                  <i data-lucide="layers" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <strong>Desenvolvimento full stack</strong>
+                  <p>Aplicações web completas, do front-end ao banco de dados.</p>
+                </div>
+              </li>
+              <li class="interest-item">
+                <div class="interest-icon interest-icon--cyan">
+                  <i data-lucide="database" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <strong>Dados e bancos de dados</strong>
+                  <p>Consultas SQL, modelagem e painéis de dados.</p>
+                </div>
+              </li>
+              <li class="interest-item">
+                <div class="interest-icon interest-icon--cyan">
+                  <i data-lucide="brain" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <strong>Inteligência artificial</strong>
+                  <p>LLMs locais, machine learning e classificação de textos.</p>
+                </div>
+              </li>
+              <li class="interest-item">
+                <div class="interest-icon interest-icon--violet">
+                  <i data-lucide="headset" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <strong>Suporte técnico e infraestrutura</strong>
+                  <p>Atendimento a usuários, manutenção de PCs e instalação de softwares.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Stats rápidas -->
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <div class="stat-icon"><i data-lucide="graduation-cap" aria-hidden="true"></i></div>
+            <div class="stat-content">
+              <strong>Engenharia da Computação</strong>
+              <span>CEUMA · 2025 — 2029 · 4º período</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i data-lucide="briefcase" aria-hidden="true"></i></div>
+            <div class="stat-content">
+              <strong>Estágio em TI</strong>
+              <span>Suporte, sistemas internos e dados</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i data-lucide="map-pin" aria-hidden="true"></i></div>
+            <div class="stat-content">
+              <strong>São Luís - MA</strong>
+              <span>Disponível para estágio presencial</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ TRAJECTORY ═══ -->
+    <section class="section section--alt" id="trajectory" aria-labelledby="trajectory-title">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <span class="section-label">02. Trajetória</span>
+          <h2 class="section-title" id="trajectory-title">Experiência e formação</h2>
+          <p class="section-description">Experiência profissional, formação acadêmica e atividades.</p>
+        </div>
+
+        <div class="timeline" role="list" aria-label="Linha do tempo">
+
+          <div class="timeline-item timeline-item--left reveal" role="listitem">
+            <div class="timeline-dot">
+              <i data-lucide="briefcase" aria-hidden="true"></i>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-period">Jul/2025 — Dez/2025</span>
+                <span class="timeline-status timeline-status--done">Concluído</span>
+              </div>
+              <h3 class="timeline-title">Estagiário de TI / Apoio Operacional</h3>
+              <p class="timeline-institution">Cantinho Doce (COHAMA Artigos para Festas LTDA)</p>
+              <ul class="timeline-desc">
+                <li>Atendimento e suporte técnico a usuários internos, com diagnóstico e resolução de problemas em computadores, periféricos e sistemas.</li>
+                <li>Instalação, configuração e atualização de softwares e aplicativos.</li>
+                <li>Atualização, organização e controle de planilhas, sistemas internos e informações operacionais.</li>
+                <li>Acompanhamento de indicadores, metas, prazos e demandas; apoio à comunicação com fornecedores e transportadoras.</li>
+                <li>Registro e conferência de dados, com atenção à consistência das informações.</li>
+              </ul>
+              <div class="timeline-tags">
+                <span class="tech-tag">Suporte ao usuário</span>
+                <span class="tech-tag">Hardware</span>
+                <span class="tech-tag">Planilhas</span>
+                <span class="tech-tag">Sistemas internos</span>
+                <span class="tech-tag">Indicadores</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item timeline-item--right reveal" role="listitem">
+            <div class="timeline-dot timeline-dot--cyan">
+              <i data-lucide="graduation-cap" aria-hidden="true"></i>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-period">2025 — 2029 · 4º período</span>
+                <span class="timeline-status timeline-status--active">Em andamento</span>
+              </div>
+              <h3 class="timeline-title">Bacharelado em Engenharia da Computação</h3>
+              <p class="timeline-institution">Universidade CEUMA — São Luís, MA</p>
+              <p class="timeline-desc">
+                Formação com base em algoritmos, estruturas de dados, sistemas operacionais, redes de computadores, bancos de dados e inteligência artificial.
+              </p>
+              <div class="timeline-tags">
+                <span class="tech-tag">Algoritmos</span>
+                <span class="tech-tag">Estruturas de Dados</span>
+                <span class="tech-tag">Sistemas Operacionais</span>
+                <span class="tech-tag">Redes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item timeline-item--left reveal" role="listitem">
+            <div class="timeline-dot">
+              <i data-lucide="brain" aria-hidden="true"></i>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-period">Atual</span>
+                <span class="timeline-status timeline-status--active">Em andamento</span>
+              </div>
+              <h3 class="timeline-title">Membro — Liga Acadêmica de Inteligência Artificial (LIA)</h3>
+              <p class="timeline-institution">Universidade CEUMA</p>
+              <p class="timeline-desc">
+                Participação em atividades e projetos de inteligência artificial e tecnologia, com atuação no desenvolvimento de soluções web, organização de demandas e trabalho em equipe.
+              </p>
+              <div class="timeline-tags">
+                <span class="tech-tag">IA</span>
+                <span class="tech-tag">Projetos em equipe</span>
+                <span class="tech-tag">Aprendizado colaborativo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item timeline-item--right reveal" role="listitem">
+            <div class="timeline-dot timeline-dot--cyan">
+              <i data-lucide="rocket" aria-hidden="true"></i>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-period">Próximos passos</span>
+                <span class="timeline-status timeline-status--future">Objetivo</span>
+              </div>
+              <h3 class="timeline-title">Estágio em tecnologia</h3>
+              <p class="timeline-institution">Desenvolvimento · Inteligência Artificial</p>
+              <p class="timeline-desc">
+                Atuar no desenvolvimento de sistemas e em projetos de inteligência artificial, aplicando Python e React para construir soluções completas, do back-end à interface, com IA integrada.
+              </p>
+              <div class="timeline-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Full Stack</span>
+                <span class="tech-tag">IA aplicada</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /timeline -->
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ PROJECTS ═══ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <span class="section-label">03. Projetos</span>
+          <h2 class="section-title" id="projects-title">Projetos em destaque</h2>
+          <p class="section-description">Aplicações, painéis de dados e pesquisas que mostram minha evolução técnica.</p>
+        </div>
+
+        <!-- Filtros -->
+        <div class="project-filters reveal" role="group" aria-label="Filtrar projetos por categoria">
+          <button class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">Todos</button>
+          <button class="filter-btn" data-filter="fullstack" aria-pressed="false">Full Stack</button>
+          <button class="filter-btn" data-filter="data" aria-pressed="false">Dados</button>
+          <button class="filter-btn" data-filter="ai" aria-pressed="false">IA &amp; ML</button>
+          <button class="filter-btn" data-filter="security" aria-pressed="false">Segurança</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid" role="list">
+
+          <!-- Fiscal AI -->
+          <article class="project-card reveal" data-category="ai data fullstack" role="listitem">
+            <div class="project-card__image-wrap">
+              <div class="project-card__image project-card__image--fakenews" aria-label="Ilustração do projeto Fiscal AI">
+                <div class="project-illustration">
+                  <div class="pi-icon pi-icon--cyan"><i data-lucide="landmark" aria-hidden="true"></i></div>
+                  <div class="pi-bars">
+                    <div class="pi-bar" style="height: 40%"></div>
+                    <div class="pi-bar" style="height: 70%"></div>
+                    <div class="pi-bar" style="height: 95%"></div>
+                    <div class="pi-bar" style="height: 55%"></div>
+                    <div class="pi-bar" style="height: 80%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-card__badges">
+                <span class="badge badge--cyan">Dados públicos</span>
+                <span class="badge badge--outline">IA local</span>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <h3 class="project-card__title">Fiscal AI</h3>
+              <p class="project-card__problem">
+                <i data-lucide="target" aria-hidden="true"></i>
+                Monitorar gastos públicos de São Luís e destacar despesas suspeitas.
+              </p>
+              <p class="project-card__desc">
+                Sistema de monitoramento de gastos públicos com coleta de dados abertos, motor de regras de risco e análise por LLM rodando localmente com Ollama.
+              </p>
+
+              <ul class="project-card__features" role="list" aria-label="Funcionalidades do projeto">
+                <li><i data-lucide="check" aria-hidden="true"></i> Coleta automatizada de dados abertos</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> 8 regras de risco para sinalizar despesas</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> IA local (Ollama), sem envio de dados a terceiros</li>
+              </ul>
+
+              <div class="project-card__stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Flask</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">Ollama</span>
+              </div>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/hugoxz-dev/fiscal-ai" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="Código do Fiscal AI no GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  Código no GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Radar dos Deputados -->
+          <article class="project-card reveal" data-category="data fullstack" role="listitem">
+            <div class="project-card__image-wrap">
+              <div class="project-card__image project-card__image--quest" aria-label="Ilustração do projeto Radar dos Deputados">
+                <div class="project-illustration">
+                  <div class="pi-icon"><i data-lucide="radar" aria-hidden="true"></i></div>
+                  <div class="pi-stack-layers">
+                    <div class="pi-layer pi-layer--1">React</div>
+                    <div class="pi-layer pi-layer--2">FastAPI</div>
+                    <div class="pi-layer pi-layer--3">PostgreSQL</div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-card__badges">
+                <span class="badge badge--violet">~180 mil registros</span>
+                <span class="badge badge--outline">Docker</span>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <h3 class="project-card__title">Radar dos Deputados</h3>
+              <p class="project-card__problem">
+                <i data-lucide="target" aria-hidden="true"></i>
+                Tornar os gastos parlamentares fáceis de consultar e comparar.
+              </p>
+              <p class="project-card__desc">
+                Painel de gastos parlamentares com cerca de 180 mil registros, API em FastAPI, front-end em React e todo o ambiente orquestrado em contêineres Docker.
+              </p>
+
+              <ul class="project-card__features" role="list" aria-label="Funcionalidades do projeto">
+                <li><i data-lucide="check" aria-hidden="true"></i> Painel interativo de gastos</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> API REST com FastAPI e PostgreSQL</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Ambiente completo em Docker</li>
+              </ul>
+
+              <div class="project-card__stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Docker</span>
+              </div>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/hugoxz-dev/radar-deputados" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="Código do Radar dos Deputados no GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  Código no GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CiberSec -->
+          <article class="project-card reveal" data-category="fullstack security" role="listitem">
+            <div class="project-card__image-wrap">
+              <div class="project-card__image project-card__image--fullstack" aria-label="Ilustração do projeto CiberSec">
+                <div class="project-illustration">
+                  <div class="pi-icon"><i data-lucide="shield-check" aria-hidden="true"></i></div>
+                  <div class="pi-stack-layers">
+                    <div class="pi-layer pi-layer--1">View</div>
+                    <div class="pi-layer pi-layer--2">Controller</div>
+                    <div class="pi-layer pi-layer--3">Model</div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-card__badges">
+                <span class="badge badge--yellow">Projeto em equipe</span>
+                <span class="badge badge--outline">MVC</span>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <h3 class="project-card__title">CiberSec</h3>
+              <p class="project-card__problem">
+                <i data-lucide="target" aria-hidden="true"></i>
+                Ensinar cibersegurança de forma prática e gamificada.
+              </p>
+              <p class="project-card__desc">
+                Plataforma educacional de cibersegurança inspirada na TryHackMe, em arquitetura MVC, com desafios, níveis e painel administrativo, rodando em servidor Apache configurado.
+              </p>
+
+              <ul class="project-card__features" role="list" aria-label="Funcionalidades do projeto">
+                <li><i data-lucide="check" aria-hidden="true"></i> Autenticação, sessões e controle de acesso</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Hash de senhas e proteção CSRF</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Módulos de estudo, quizzes, XP e ranking</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Dashboard e gerenciamento administrativo (CRUD)</li>
+              </ul>
+
+              <div class="project-card__stack">
+                <span class="tech-tag">PHP 8</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">Bootstrap 5</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Apache</span>
+              </div>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/hugoxz-dev/cybersec" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="Código do CiberSec no GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  Código no GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Habit Tracker -->
+          <article class="project-card reveal" data-category="fullstack" role="listitem">
+            <div class="project-card__image-wrap">
+              <div class="project-card__image project-card__image--quest" aria-label="Ilustração do projeto Habit Tracker">
+                <div class="project-illustration">
+                  <div class="pi-icon"><i data-lucide="calendar-check" aria-hidden="true"></i></div>
+                  <div class="pi-bars">
+                    <div class="pi-bar" style="height: 50%"></div>
+                    <div class="pi-bar" style="height: 65%"></div>
+                    <div class="pi-bar" style="height: 75%"></div>
+                    <div class="pi-bar" style="height: 85%"></div>
+                    <div class="pi-bar" style="height: 95%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-card__badges">
+                <span class="badge badge--violet">Projeto pessoal</span>
+                <span class="badge badge--outline">Full Stack</span>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <h3 class="project-card__title">Habit Tracker</h3>
+              <p class="project-card__problem">
+                <i data-lucide="target" aria-hidden="true"></i>
+                Organizar hábitos e acompanhar a produtividade no dia a dia.
+              </p>
+              <p class="project-card__desc">
+                Aplicação web full stack para registro e acompanhamento de hábitos, integrando interface, lógica de aplicação, back-end e persistência em MySQL.
+              </p>
+
+              <ul class="project-card__features" role="list" aria-label="Funcionalidades do projeto">
+                <li><i data-lucide="check" aria-hidden="true"></i> Cadastro e acompanhamento de hábitos</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Back-end em PHP com banco MySQL</li>
+              </ul>
+
+              <div class="project-card__stack">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">MySQL</span>
+              </div>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/hugoxz-dev" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="GitHub de Hugo Cavalcante">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  Ver no GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Classificação de notícias -->
+          <article class="project-card reveal" data-category="ai data" role="listitem">
+            <div class="project-card__image-wrap">
+              <div class="project-card__image project-card__image--fakenews" aria-label="Ilustração do projeto de classificação de notícias">
+                <div class="project-illustration">
+                  <div class="pi-icon pi-icon--cyan"><i data-lucide="scan-text" aria-hidden="true"></i></div>
+                  <div class="pi-waves">
+                    <div class="pi-wave"></div>
+                    <div class="pi-wave"></div>
+                    <div class="pi-wave"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-card__badges">
+                <span class="badge badge--cyan">Projeto em grupo</span>
+                <span class="badge badge--outline">ML</span>
+                <span class="badge badge--outline">NLP</span>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <h3 class="project-card__title">Classificação de Notícias (Fake News)</h3>
+              <p class="project-card__problem">
+                <i data-lucide="target" aria-hidden="true"></i>
+                Classificar automaticamente notícias falsas em português.
+              </p>
+              <p class="project-card__desc">
+                Projeto acadêmico desenvolvido em grupo, de análise exploratória e classificação de notícias, comparando modelos de ML clássico e transformers como o XLM-RoBERTa.
+              </p>
+
+              <ul class="project-card__features" role="list" aria-label="Funcionalidades do projeto">
+                <li><i data-lucide="check" aria-hidden="true"></i> Análise exploratória e pré-processamento de textos</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Treinamento e avaliação de modelos</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> Experimentos com XLM-RoBERTa e métricas</li>
+              </ul>
+
+              <div class="project-card__stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">Scikit-learn</span>
+                <span class="tech-tag">Hugging Face</span>
+              </div>
+
+              <div class="project-card__actions">
+                <a href="https://github.com/hugoxz-dev" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm" aria-label="GitHub de Hugo Cavalcante">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  Ver no GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Concurso Quest -->
+          <article class="project-card reveal" data-category="fullstack ai" role="listitem">
+            <div class="project-card__image-wrap">
+              <div class="project-card__image project-card__image--fullstack" aria-label="Ilustração do projeto Concurso Quest">
+                <div class="project-illustration">
+                  <div class="pi-icon"><i data-lucide="trophy" aria-hidden="true"></i></div>
+                  <div class="pi-bars">
+                    <div class="pi-bar" style="height: 60%"></div>
+                    <div class="pi-bar" style="height: 80%"></div>
+                    <div class="pi-bar" style="height: 45%"></div>
+                    <div class="pi-bar" style="height: 90%"></div>
+                    <div class="pi-bar" style="height: 65%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="project-card__badges">
+                <span class="badge badge--yellow">Em desenvolvimento</span>
+                <span class="badge badge--outline">Full Stack</span>
+              </div>
+            </div>
+
+            <div class="project-card__content">
+              <h3 class="project-card__title">Concurso Quest</h3>
+              <p class="project-card__problem">
+                <i data-lucide="target" aria-hidden="true"></i>
+                Organizar estudos para concursos de forma motivadora.
+              </p>
+              <p class="project-card__desc">
+                Plataforma gamificada de estudos para concursos públicos, com metas, progresso e recompensas.
+              </p>
+
+              <ul class="project-card__features" role="list" aria-label="Funcionalidades do projeto">
+                <li><i data-lucide="check" aria-hidden="true"></i> Tarefas e metas de estudo</li>
+                <li><i data-lucide="check" aria-hidden="true"></i> XP, níveis, moedas e recompensas</li>
+                <li><i data-lucide="clock" aria-hidden="true"></i> Planejamento assistido por IA <span class="feature-tag">Planejado</span></li>
+              </ul>
+
+              <div class="project-card__stack">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">PostgreSQL</span>
+              </div>
+
+              <div class="project-card__actions">
+                <button class="btn btn--ghost btn--sm btn--disabled" disabled aria-label="Repositório ainda não disponível">
+                  <i data-lucide="clock" aria-hidden="true"></i>
+                  Em breve
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /projects-grid -->
+
+        <div class="projects-footer reveal">
+          <p>Mais projetos disponíveis no meu GitHub.</p>
+          <a href="https://github.com/hugoxz-dev" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            github.com/hugoxz-dev
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ STACK ═══ -->
+    <section class="section section--alt" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <span class="section-label">04. Competências</span>
+          <h2 class="section-title" id="stack-title">Competências técnicas</h2>
+          <p class="section-description">Do atendimento ao usuário ao deploy em contêineres.</p>
+        </div>
+
+        <div class="stack-legend reveal" role="list" aria-label="Legenda de níveis de proficiência">
+          <div class="legend-item" role="listitem">
+            <span class="legend-dot legend-dot--primary"></span>
+            <span>Utilizo em projetos</span>
+          </div>
+          <div class="legend-item" role="listitem">
+            <span class="legend-dot legend-dot--learning"></span>
+            <span>Estudando / explorando</span>
+          </div>
+        </div>
+
+        <div class="stack-grid">
+
+          <!-- Suporte & Infra -->
+          <div class="stack-category reveal">
+            <div class="stack-category__header">
+              <i data-lucide="hard-drive" aria-hidden="true"></i>
+              <h3>Suporte &amp; Infraestrutura</h3>
+            </div>
+            <div class="stack-tags">
+              <div class="stack-tag stack-tag--active">Atendimento a usuários</div>
+              <div class="stack-tag stack-tag--active">Montagem e manutenção de PCs</div>
+              <div class="stack-tag stack-tag--active">Formatação e instalação de SO</div>
+              <div class="stack-tag stack-tag--active">Softwares e drivers</div>
+              <div class="stack-tag stack-tag--active">Diagnóstico de periféricos</div>
+              <div class="stack-tag stack-tag--active">
+                Windows
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/linux/FCC624" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Linux
+              </div>
+              <div class="stack-tag stack-tag--learning">Redes básicas</div>
+              <div class="stack-tag stack-tag--learning">Inventário de equipamentos</div>
+            </div>
+          </div>
+
+          <!-- Front-end -->
+          <div class="stack-category reveal">
+            <div class="stack-category__header">
+              <i data-lucide="monitor" aria-hidden="true"></i>
+              <h3>Front-end</h3>
+            </div>
+            <div class="stack-tags">
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/html5/E34F26" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                HTML5
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/css/663399" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                CSS3
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                JavaScript
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/react/61DAFB" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                React
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/bootstrap/7952B3" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Bootstrap 5
+              </div>
+              <div class="stack-tag stack-tag--learning">
+                <img src="https://cdn.simpleicons.org/typescript/3178C6" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                TypeScript
+              </div>
+              <div class="stack-tag stack-tag--learning">
+                <img src="https://cdn.simpleicons.org/nextdotjs/FFFFFF" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Next.js
+              </div>
+            </div>
+          </div>
+
+          <!-- Back-end -->
+          <div class="stack-category reveal">
+            <div class="stack-category__header">
+              <i data-lucide="server" aria-hidden="true"></i>
+              <h3>Back-end</h3>
+            </div>
+            <div class="stack-tags">
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/python/3776AB" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Python
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/flask/FFFFFF" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Flask
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/fastapi/009688" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                FastAPI
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/php/777BB4" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                PHP 8 (PDO)
+              </div>
+              <div class="stack-tag stack-tag--active">MVC · CRUD · Autenticação</div>
+              <div class="stack-tag stack-tag--active">APIs REST</div>
+              <div class="stack-tag stack-tag--learning">
+                <img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Node.js
+              </div>
+            </div>
+          </div>
+
+          <!-- Bancos de dados -->
+          <div class="stack-category reveal">
+            <div class="stack-category__header">
+              <i data-lucide="database" aria-hidden="true"></i>
+              <h3>Bancos de dados</h3>
+            </div>
+            <div class="stack-tags">
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/mysql/4479A1" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                MySQL / MariaDB
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                PostgreSQL
+              </div>
+              <div class="stack-tag stack-tag--active">SQL</div>
+              <div class="stack-tag stack-tag--active">Modelagem de dados</div>
+              <div class="stack-tag stack-tag--active">MySQL Workbench</div>
+            </div>
+          </div>
+
+          <!-- Dados & IA -->
+          <div class="stack-category reveal">
+            <div class="stack-category__header">
+              <i data-lucide="brain" aria-hidden="true"></i>
+              <h3>Dados &amp; Inteligência Artificial</h3>
+            </div>
+            <div class="stack-tags">
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/ollama/FFFFFF" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Ollama (LLM local)
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/pandas/150458" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Pandas
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/scikitlearn/F7931E" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Scikit-learn
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Hugging Face
+              </div>
+              <div class="stack-tag stack-tag--active">Planilhas e controles</div>
+            </div>
+          </div>
+
+          <!-- Ferramentas -->
+          <div class="stack-category reveal">
+            <div class="stack-category__header">
+              <i data-lucide="wrench" aria-hidden="true"></i>
+              <h3>Ferramentas &amp; Ambiente</h3>
+            </div>
+            <div class="stack-tags">
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/docker/2496ED" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Docker
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/apache/D22128" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Apache
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/xampp/FB7A24" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                XAMPP
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/git/F05032" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                Git
+              </div>
+              <div class="stack-tag stack-tag--active">
+                <img src="https://cdn.simpleicons.org/github/FFFFFF" alt="" aria-hidden="true" width="20" height="20" loading="lazy" />
+                GitHub
+              </div>
+              <div class="stack-tag stack-tag--active">
+                VS Code
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Competências comportamentais -->
+        <div class="stack-category reveal" style="margin-top: 24px;">
+          <div class="stack-category__header">
+            <i data-lucide="users" aria-hidden="true"></i>
+            <h3>Competências comportamentais</h3>
+          </div>
+          <div class="stack-tags">
+            <div class="stack-tag stack-tag--active">Organização e responsabilidade</div>
+            <div class="stack-tag stack-tag--active">Comunicação e paciência no atendimento</div>
+            <div class="stack-tag stack-tag--active">Raciocínio lógico e resolução de problemas</div>
+            <div class="stack-tag stack-tag--active">Facilidade de aprendizado</div>
+            <div class="stack-tag stack-tag--active">Trabalho em equipe</div>
+            <div class="stack-tag stack-tag--active">Iniciativa e melhoria contínua</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ CONTACT ═══ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <span class="section-label">05. Contato</span>
+          <h2 class="section-title" id="contact-title">Vamos conversar?</h2>
+          <p class="section-description contact-desc">
+            Busco oportunidades de estágio em desenvolvimento full stack, back-end, front-end e inteligência artificial, construindo soluções completas com Python, React e IA aplicada. Disponível para atuação presencial em São Luís - MA ou remota.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+
+          <div class="contact-links reveal reveal--left">
+            <h3 class="contact-links__title">Entre em contato</h3>
+
+            <a href="mailto:cavalcantehugo627@gmail.com" class="contact-card" aria-label="Enviar e-mail para Hugo Cavalcante">
+              <div class="contact-card__icon contact-card__icon--violet">
+                <i data-lucide="mail" aria-hidden="true"></i>
+              </div>
+              <div class="contact-card__content">
+                <strong>E-mail</strong>
+                <span>cavalcantehugo627@gmail.com</span>
+              </div>
+              <i data-lucide="arrow-up-right" class="contact-card__arrow" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://wa.me/5598985082530" target="_blank" rel="noopener noreferrer" class="contact-card" aria-label="WhatsApp de Hugo Cavalcante">
+              <div class="contact-card__icon contact-card__icon--cyan">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35ZM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88Zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>
+              </div>
+              <div class="contact-card__content">
+                <strong>WhatsApp</strong>
+                <span>(98) 98508-2530</span>
+              </div>
+              <i data-lucide="arrow-up-right" class="contact-card__arrow" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://linkedin.com/in/hugocavalcante-dev" target="_blank" rel="noopener noreferrer" class="contact-card" aria-label="LinkedIn de Hugo Cavalcante">
+              <div class="contact-card__icon contact-card__icon--violet">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              </div>
+              <div class="contact-card__content">
+                <strong>LinkedIn</strong>
+                <span>linkedin.com/in/hugocavalcante-dev</span>
+              </div>
+              <i data-lucide="arrow-up-right" class="contact-card__arrow" aria-hidden="true"></i>
+            </a>
+
+            <a href="https://github.com/hugoxz-dev" target="_blank" rel="noopener noreferrer" class="contact-card" aria-label="GitHub de Hugo Cavalcante">
+              <div class="contact-card__icon contact-card__icon--cyan">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </div>
+              <div class="contact-card__content">
+                <strong>GitHub</strong>
+                <span>github.com/hugoxz-dev</span>
+              </div>
+              <i data-lucide="arrow-up-right" class="contact-card__arrow" aria-hidden="true"></i>
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════ FOOTER ═══ -->
+  <footer class="footer" aria-label="Rodapé">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo" aria-label="Hugo Cavalcante - Topo da página">
+            <span class="logo-bracket">&lt;</span>HC<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p>Engenharia da Computação · São Luís - MA</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#about">Sobre</a>
+          <a href="#trajectory">Experiência</a>
+          <a href="#projects">Projetos</a>
+          <a href="#stack">Competências</a>
+          <a href="#contact">Contato</a>
+        </div>
+
+        <div class="footer-socials">
+          <a href="https://github.com/hugoxz-dev" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/hugocavalcante-dev" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a href="mailto:cavalcantehugo627@gmail.com" class="social-link" aria-label="E-mail">
+            <i data-lucide="mail" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="footer-year"></span> Hugo Cavalcante</p>
+        <a href="#hero" class="back-to-top" aria-label="Voltar ao topo">
+          <i data-lucide="chevron-up" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

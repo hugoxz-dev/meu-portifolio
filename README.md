@@ -2,19 +2,23 @@
 
 Portfólio pessoal de **Hugo Cavalcante**, estudante de Engenharia da Computação (CEUMA, São Luís - MA) com foco em desenvolvimento full stack e inteligência artificial.
 
-Site estático em **HTML, CSS e JavaScript puro**: sem build e sem dependências.
+Site estático em **HTML, CSS e JavaScript puro**, sem etapa de build.
 
 ## Estrutura
 
 ```
 meu-portifolio/
 ├── index.html          Estrutura e conteúdo do site
-├── styles.css          Estilos (tema escuro, responsivo)
-├── script.js           Navegação, partículas, filtros, terminal e fundo fragmentado do hero
+├── styles.css          Estilos (monocromático, Big Shoulders + Geist, responsivo)
+├── script.js           Carregamento, scroll suave, dither WebGL do hero, globo,
+│                       ilustrações generativas, projetos em rolagem horizontal
 ├── favicon.svg         Favicon (monograma HC)
 └── assets/
-    └── hero-bg.jpg     Imagem de fundo do hero
+    └── land-mask.js    Máscara de terra 1°×1° (gerada do world-atlas) para o globo
 ```
+
+Bibliotecas via CDN: GSAP 3.12.5 + ScrollTrigger e Lenis 1.1.13. Sem build.
+Ao alterar `styles.css` ou `script.js`, aumente o `?v=` em `index.html`.
 
 ## Rodar localmente
 

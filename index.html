@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Big+Shoulders+Display:wght@200;300;400;700;900&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 
   <style>
     /* Primeira pintura: tela de carregamento antes do CSS principal */
@@ -530,10 +530,35 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
   </a>
 
+  <!-- ═══ Player de música generativa ═══ -->
+  <div class="music" id="music">
+    <div class="music__panel" id="music-panel" role="region" aria-label="Música ambiente" hidden>
+      <div class="music__track">
+        <p class="music__kicker">Uma trilha só minha</p>
+        <p class="music__title">Maré de São Luís</p>
+        <p class="music__sub">gerada ao vivo no navegador</p>
+      </div>
+      <div class="music__actions">
+        <button type="button" class="btn btn--solid" id="music-play" aria-pressed="false">Ligar som</button>
+        <button type="button" class="btn" id="music-intro" title="Recomeçar a trilha do início">↺ Intro</button>
+      </div>
+      <label class="music__vol">
+        <span>Música</span><output id="music-volume-out" for="music-volume">55%</output>
+        <input type="range" id="music-volume" min="0" max="100" step="1" value="55" />
+      </label>
+    </div>
+    <button type="button" class="music__toggle" id="music-toggle" aria-expanded="false" aria-controls="music-panel">
+      <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Som: <b id="music-state">desligado</b></span>
+      <svg class="music__caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5 8 6.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    </button>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="./assets/land-mask.js?v=4"></script>
-  <script src="./script.js?v=7"></script>
+  <script src="./script.js?v=8"></script>
+  <script src="./music.js?v=2"></script>
 </body>
 </html>

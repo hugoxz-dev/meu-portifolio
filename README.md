@@ -12,7 +12,9 @@ meu-portifolio/
 ├── styles.css          Estilos (monocromático, Big Shoulders + Geist, responsivo)
 ├── script.js           Carregamento, scroll suave, dither WebGL do hero, globo,
 │                       ilustrações generativas, projetos em rolagem horizontal
-├── favicon.svg         Favicon (monograma HC)
+├── music.js          Player com trilha generativa "Maré de São Luís" (Web Audio)
+├── api/geo.js          Função Vercel: localização aproximada do visitante (globo)
+├── favicon.svg         Favicon (esfera pontilhada com marcador de São Luís)
 └── assets/
     └── land-mask.js    Máscara de terra 1°×1° (gerada do world-atlas) para o globo
 ```

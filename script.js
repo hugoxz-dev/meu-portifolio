@@ -664,13 +664,14 @@
         ctx.fill(area);
         ctx.stroke(curve);
       }
-      if (!wide) { label(ctx, 'DADOS ABERTOS', 14, 22); label(ctx, '~180 MIL REGISTROS', W - 14, 22, 'right'); }
+      if (!wide) { label(ctx, 'DADOS ABERTOS', 14, 22); label(ctx, W < 480 ? '~180 MIL' : '~180 MIL REGISTROS', W - 14, 22, 'right'); }
     },
 
     // #03 · Web: camadas isométricas
     stack(ctx, W, H, t) {
-      const names = ['REACT · INTERFACE', 'FASTAPI · FLASK', 'POSTGRESQL · MYSQL'];
-      const cx = W * 0.44, s = Math.min(W, H) * 0.2, n = 11;
+      const narrow = W < 480; // no celular: rótulos curtos e camadas mais à esquerda
+      const names = narrow ? ['REACT', 'FASTAPI', 'POSTGRESQL'] : ['REACT · INTERFACE', 'FASTAPI · FLASK', 'POSTGRESQL · MYSQL'];
+      const cx = W * (narrow ? 0.36 : 0.44), s = Math.min(W, H) * 0.2, n = 11;
       const iso = (x, y) => [cx + (x - y) * s * 0.9, (x + y) * s * 0.45];
       const corners = [];
       for (let k = 0; k < 3; k++) {

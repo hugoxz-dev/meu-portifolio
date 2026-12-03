@@ -418,74 +418,185 @@
       return [x, y2, z2];
     }
 
+    /* ─── Visitante: localização aproximada (Vercel, pelo IP) ─── */
+    const EARTH = 6371;
+    const toVec = (lat, lon) => [Math.cos(rad(lat)) * Math.cos(rad(lon)), Math.cos(rad(lat)) * Math.sin(rad(lon)), Math.sin(rad(lat))];
+    const S_VEC = toVec(SLZ.lat, SLZ.lon);
+    let visitor = null;
     let shown = -1;
+
+    const fmtCoord = (v, pos, neg) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? pos : neg}`;
+    const kmFmt = new Intl.NumberFormat('pt-BR');
+
+    function setVisitor(g) {
+      const vec = toVec(g.lat, g.lon);
+      const dot = clamp(vec[0] * S_VEC[0] + vec[1] * S_VEC[1] + vec[2] * S_VEC[2], -1, 1);
+      const omega = Math.acos(dot);
+      const km = Math.round(omega * EARTH);
+      const city = (g.city || '').trim();
+      const place = city
+        ? (g.country && g.country !== 'BR' ? `${city}, ${g.country}` : g.region ? `${city}, ${g.region}` : city)
+        : (g.country || 'Sua região');
+      const near = km < 40;
+      visitor = { ...g, vec, omega, km, near, label: (city || 'Você').toUpperCase().slice(0, 18) };
+
+      $('#origin-kicker').textContent = '[ Distância ] · Você → São Luís';
+      $('#origin-sub').textContent = near ? 'você está aqui pertinho' : 'entre você e mim';
+      const from = $('#origin-from');
+      from.replaceChildren();
+      const sp = document.createElement('span'); sp.textContent = 'Você';
+      const st = document.createElement('strong'); st.textContent = place;
+      const em = document.createElement('em'); em.textContent = `${fmtCoord(g.lat, 'N', 'S')} · ${fmtCoord(g.lon, 'E', 'W')}`;
+      from.append(sp, st, em);
+      $('#origin-copy').textContent = near
+        ? 'Você também está na Ilha de São Luís. Se tiver uma vaga ou um projeto em mente, dá para conversar pessoalmente.'
+        : `Você está em ${place}, a ${kmFmt.format(km)} km da Ilha de São Luís, onde eu moro. Trabalho presencialmente ou de forma remota, então a distância não atrapalha.`;
+      $('#origin-note').hidden = false;
+      canvas.setAttribute('aria-label', `Globo mostrando a distância de ${kmFmt.format(km)} km entre ${place} e São Luís, no Maranhão`);
+      shown = -1;
+    }
+
+    // ?geo=lat,lon,Cidade permite testar localmente
+    const test = new URLSearchParams(location.search).get('geo');
+    if (test) {
+      const [la, lo, ...c] = test.split(',');
+      if (Number.isFinite(+la) && Number.isFinite(+lo)) setVisitor({ lat: +la, lon: +lo, city: c.join(','), country: 'BR' });
+    } else if (location.protocol === 'https:') {
+      const ctrl = new AbortController();
+      setTimeout(() => ctrl.abort(), 4000);
+      fetch('/api/geo', { signal: ctrl.signal, cache: 'no-store' })
+        .then(r => (r.status === 200 ? r.json() : null))
+        .then(g => { if (g && Number.isFinite(g.lat) && Number.isFinite(g.lon)) setVisitor(g); })
+        .catch(() => {});
+    }
+
+    // ponto na geodésica entre visitante e São Luís (f de 0 a 1): [lat, lon] em radianos
+    function along(f) {
+      const { vec: A, omega: w } = visitor;
+      if (w < 1e-6) return [rad(SLZ.lat), rad(SLZ.lon)];
+      const a = Math.sin((1 - f) * w) / Math.sin(w), b = Math.sin(f * w) / Math.sin(w);
+      const x = a * A[0] + b * S_VEC[0], y = a * A[1] + b * S_VEC[1], z = a * A[2] + b * S_VEC[2];
+      return [Math.asin(clamp(z, -1, 1)), Math.atan2(y, x)];
+    }
+
+    function pin(px, py, label, alpha, now, left) {
+      ctx.strokeStyle = INK; ctx.lineWidth = 1;
+      const pulse = reduced ? 0 : (now / 1400) % 1;
+      ctx.globalAlpha = alpha * (1 - pulse);
+      ctx.beginPath(); ctx.arc(px, py, 6 + pulse * 16, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = BG;
+      ctx.fillRect(px - 5, py - 5, 10, 10); ctx.strokeRect(px - 5, py - 5, 10, 10);
+      ctx.fillStyle = INK; ctx.fillRect(px - 2, py - 2, 4, 4);
+      ctx.font = '500 10px "Geist Mono", monospace';
+      const tw = ctx.measureText(label).width;
+      const bx = left ? px - 14 - (tw + 14) : px + 14;
+      ctx.fillStyle = BG; ctx.fillRect(bx, py - 9, tw + 14, 18);
+      ctx.strokeRect(bx, py - 9, tw + 14, 18);
+      ctx.fillStyle = INK; ctx.fillText(label, bx + 7, py + 3.5);
+    }
+
     function draw(now) {
       const p = reduced ? 1 : progress();
       const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; // easeInOutCubic
-      const drift = reduced ? 0 : Math.sin(now / 4000) * 0.03 * (1 - e);
-      const lon0 = rad(lerp(25, SLZ.lon, e)) + drift;
-      const lat0 = rad(lerp(28, SLZ.lat + 8, e));
-      const R = Math.min(W, H) * 0.44, cx = W / 2, cy = H / 2;
+      const V = visitor;
+      let lat0, lon0, zoom = 1;
+      if (V) {
+        // o globo acompanha o arco; se os dois pontos cabem na mesma face, termina no meio do caminho
+        [lat0, lon0] = along(e * (V.omega < 1.7 ? 0.5 : 1));
+        // aproxima quando a distância é curta, para o arco não ficar minúsculo
+        zoom = 1 + e * clamp((1.1 - V.omega) / 1.1, 0, 1) * 1.6;
+      } else {
+        const drift = reduced ? 0 : Math.sin(now / 4000) * 0.03 * (1 - e);
+        lon0 = rad(lerp(25, SLZ.lon, e)) + drift;
+        lat0 = rad(lerp(28, SLZ.lat + 8, e));
+      }
+      const base = Math.min(W, H) * 0.44, R = base * zoom, cx = W / 2, cy = H / 2;
+      const clipR = Math.min(W, H) * 0.5;
 
       ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, clipR, 0, Math.PI * 2); ctx.clip();
 
-      // halo e contorno
-      const g = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 1.25);
+      // halo e contorno; com zoom, o contorno vira a borda da "lente" em vez de cortar o mapa
+      const edge = Math.min(R, clipR - 1);
+      const g = ctx.createRadialGradient(cx, cy, edge * 0.6, cx, cy, edge * 1.25);
       g.addColorStop(0, 'rgba(242,242,238,0.05)'); g.addColorStop(1, 'rgba(242,242,238,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, edge * 1.25, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = 'rgba(242,242,238,0.14)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, edge, 0, Math.PI * 2); ctx.stroke();
 
       // terra
       ctx.fillStyle = INK;
-      const s0 = Math.max(1.1, R / 210);
+      const s0 = Math.max(1.1, base / 210) * Math.sqrt(zoom);
       for (let i = 0; i < pts.length; i++) {
         const [x, y, z] = project(pts[i][0], pts[i][1], lat0, lon0);
         if (z <= 0.02) continue;
+        const sx = cx + x * R, sy = cy - y * R;
+        if (Math.abs(sx - cx) > clipR || Math.abs(sy - cy) > clipR) continue;
         ctx.globalAlpha = 0.18 + 0.82 * z;
         const s = s0 * (0.55 + 0.75 * z);
-        ctx.fillRect(cx + x * R - s / 2, cy - y * R - s / 2, s, s);
+        ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
       }
 
-      // Equador
-      const eqA = clamp((p - 0.35) / 0.3, 0, 1);
-      if (eqA > 0) {
-        for (let d = -180; d < 180; d += 2.5) {
-          const [x, y, z] = project(0, rad(d), lat0, lon0);
-          if (z <= 0) continue;
-          ctx.globalAlpha = eqA * (0.25 + 0.6 * z);
-          ctx.fillRect(cx + x * R - 1.5, cy - y * R - 0.5, 3, 1);
+      if (V) {
+        // arco elevado do visitante até São Luís, crescendo com a rolagem
+        const head = clamp(p / 0.85, 0, 1);
+        const lift = 0.14 * Math.min(1, V.omega * 1.5);
+        const N = 90;
+        ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+        ctx.globalAlpha = 0.9;
+        ctx.beginPath();
+        let pen = false, hx = NaN, hy = 0;
+        for (let k = 0; k <= N; k++) {
+          const f = (k / N) * head;
+          const [la, lo] = along(f);
+          const h = 1 + lift * Math.sin(Math.PI * f);
+          let [x, y, z] = project(la, lo, lat0, lon0);
+          x *= h; y *= h; z *= h;
+          const visible = z > 0 || x * x + y * y > 1;
+          const sx = cx + x * R, sy = cy - y * R;
+          if (visible) { pen ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); pen = true; } else pen = false;
+          if (k === N && visible) { hx = sx; hy = sy; }
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+        if (head > 0 && head < 1 && Number.isFinite(hx)) { ctx.globalAlpha = 1; ctx.fillStyle = INK; ctx.fillRect(hx - 3, hy - 3, 6, 6); }
+
+        // marcadores: visitante (rótulo à esquerda) e São Luís (à direita)
+        const [vx, vy, vz] = project(rad(V.lat), rad(V.lon), lat0, lon0);
+        if (vz > 0 && !V.near) pin(cx + vx * R, cy - vy * R, `VOCÊ · ${V.label}`, 1, now, true);
+        const [sx, sy, sz] = project(rad(SLZ.lat), rad(SLZ.lon), lat0, lon0);
+        const sA = V.near ? 1 : clamp((p - 0.55) / 0.3, 0, 1);
+        if (sz > 0 && sA > 0) pin(cx + sx * R, cy - sy * R, V.near ? 'VOCÊ E EU · SLZ' : 'EU · SÃO LUÍS', sA, now, false);
+      } else {
+        // Equador
+        const eqA = clamp((p - 0.35) / 0.3, 0, 1);
+        if (eqA > 0) {
+          for (let d = -180; d < 180; d += 2.5) {
+            const [x, y, z] = project(0, rad(d), lat0, lon0);
+            if (z <= 0) continue;
+            ctx.globalAlpha = eqA * (0.25 + 0.6 * z);
+            ctx.fillRect(cx + x * R - 1.5, cy - y * R - 0.5, 3, 1);
+          }
+        }
+        // São Luís
+        const pinA = clamp((p - 0.6) / 0.25, 0, 1);
+        const [sx, sy, sz] = project(rad(SLZ.lat), rad(SLZ.lon), lat0, lon0);
+        if (sz > 0 && pinA > 0) {
+          const px = cx + sx * R, py = cy - sy * R;
+          const [ex, ey] = project(0, rad(SLZ.lon), lat0, lon0);
+          ctx.globalAlpha = pinA; ctx.strokeStyle = INK; ctx.setLineDash([2, 3]);
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx + ex * R, cy - ey * R); ctx.stroke();
+          ctx.setLineDash([]);
+          pin(px, py, 'SLZ · 2.53°S', pinA, now, false);
         }
       }
-
-      // São Luís
-      const pinA = clamp((p - 0.6) / 0.25, 0, 1);
-      const [sx, sy, sz] = project(rad(SLZ.lat), rad(SLZ.lon), lat0, lon0);
-      if (sz > 0 && pinA > 0) {
-        const px = cx + sx * R, py = cy - sy * R;
-        const [ex, ey] = project(0, rad(SLZ.lon), lat0, lon0);
-        ctx.globalAlpha = pinA;
-        ctx.strokeStyle = INK; ctx.setLineDash([2, 3]);
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx + ex * R, cy - ey * R); ctx.stroke();
-        ctx.setLineDash([]);
-        const pulse = reduced ? 0 : (now / 1400) % 1;
-        ctx.globalAlpha = pinA * (1 - pulse);
-        ctx.beginPath(); ctx.arc(px, py, 6 + pulse * 16, 0, Math.PI * 2); ctx.stroke();
-        ctx.globalAlpha = pinA;
-        ctx.fillStyle = BG; ctx.strokeStyle = INK;
-        ctx.fillRect(px - 5, py - 5, 10, 10); ctx.strokeRect(px - 5, py - 5, 10, 10);
-        ctx.fillStyle = INK; ctx.fillRect(px - 2, py - 2, 4, 4);
-        ctx.font = '500 10px "Geist Mono", monospace';
-        const label = 'SLZ · 2.53°S';
-        const tw = ctx.measureText(label).width;
-        ctx.fillStyle = BG; ctx.fillRect(px + 14, py - 9, tw + 14, 18);
-        ctx.strokeRect(px + 14, py - 9, tw + 14, 18);
-        ctx.fillStyle = INK; ctx.fillText(label, px + 21, py + 3.5);
-      }
+      ctx.restore();
       ctx.globalAlpha = 1;
 
-      const km = Math.round(KM * clamp(p / 0.85, 0, 1));
-      if (km !== shown) { kmEl.textContent = km; shown = km; }
+      const total = V ? V.km : KM;
+      const km = Math.round(total * clamp(p / 0.85, 0, 1));
+      if (km !== shown) { kmEl.textContent = kmFmt.format(km); shown = km; }
     }
 
     let raf = 0, running = false;

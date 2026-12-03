@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Big+Shoulders+Display:wght@200;300;400;700;900&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 
   <style>
     /* Primeira pintura: tela de carregamento antes do CSS principal */
@@ -167,14 +167,15 @@
         <div class="origin__sticky">
           <div class="wrap origin__inner">
             <div class="origin__text">
-              <p class="kicker">[ Origem ] · Ilha de São Luís</p>
+              <p class="kicker" id="origin-kicker">[ Origem ] · Ilha de São Luís</p>
               <p class="origin__num"><span id="km">0</span><small>km</small></p>
-              <p class="origin__sub">da linha do Equador</p>
+              <p class="origin__sub" id="origin-sub">da linha do Equador</p>
               <div class="origin__ends">
-                <div><span>Equador</span><strong>Latitude 0°</strong><em>0.00° · ao norte</em></div>
+                <div id="origin-from"><span>Equador</span><strong>Latitude 0°</strong><em>0.00° · ao norte</em></div>
                 <div><span>Base</span><strong>São Luís, MA</strong><em>2.53°S · 44.30°W</em></div>
               </div>
-              <p class="origin__copy">Nasci e moro na Ilha de São Luís, a 281 km do Equador. É daqui que eu desenvolvo software para dados públicos, IA e web, e é para cá que quero trazer mais tecnologia.</p>
+              <p class="origin__copy" id="origin-copy">Nasci e moro na Ilha de São Luís, a 281 km do Equador. É daqui que eu desenvolvo sistemas full stack e IA, presencialmente ou de forma remota.</p>
+              <p class="origin__note" id="origin-note" hidden>Localização aproximada, estimada pelo seu IP. Não é salva.</p>
             </div>
             <canvas class="origin__globe" id="globe" aria-label="Globo de pontos girando até São Luís, no Maranhão" role="img"></canvas>
           </div>
@@ -532,7 +533,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="./assets/land-mask.js?v=3"></script>
-  <script src="./script.js?v=5"></script>
+  <script src="./assets/land-mask.js?v=4"></script>
+  <script src="./script.js?v=7"></script>
 </body>
 </html>

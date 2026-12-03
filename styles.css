@@ -399,6 +399,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .origin__ends span { color: var(--mute); }
 .origin__ends em { font-style: normal; color: var(--mute); }
 .origin__copy { max-width: 42ch; margin-top: 24px; color: var(--ink-2); }
+.origin__note { margin-top: 14px; font: 500 10px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 .origin__globe { width: 100%; aspect-ratio: 1; max-height: 78vh; justify-self: center; }
 
 /* Pilares */
